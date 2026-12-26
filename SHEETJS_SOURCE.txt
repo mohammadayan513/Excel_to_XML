@@ -1,0 +1,1 @@
+PENDING: xlsx.full.min.js is from npm @e965/xlsx 0.20.3, a third-party republication. Run: python3 tools/fetch_sheetjs.py

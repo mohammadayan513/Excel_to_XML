@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<report>
+  <rentity_id>12345</rentity_id>
+  <submission_code>E</submission_code>
+  <report_code>STR-F</report_code>
+  <entity_reference>TRAINING-STRF-001</entity_reference>
+  <submission_date>2026-12-24T00:00:00</submission_date>
+  <currency_code_local>PKR</currency_code_local>
+  <location>
+    <address_type>PAOFF</address_type>
+    <address>Example Financial Institution, Main Office</address>
+    <city>Karachi</city>
+    <country_code>PK</country_code>
+    <state>Karachi</state>
+  </location>
+  <transaction>
+    <transactionnumber>TXN-2026-0001</transactionnumber>
+    <transaction_location>Karachi Main Branch</transaction_location>
+    <date_transaction>2026-12-20T00:00:00</date_transaction>
+    <teller>EMP-1001</teller>
+    <authorized>SUP-2001</authorized>
+    <transmode_code>TMBRN</transmode_code>
+    <amount_local>250000</amount_local>
+    <t_from_my_client>
+      <from_funds_code>FTCAS</from_funds_code>
+      <from_account>
+        <institution_name>Example Bank (Fictional)</institution_name>
+        <swift>EXAMPKKA</swift>
+        <branch>Karachi Main Branch</branch>
+        <account>000000000001</account>
+        <currency_code>PKR</currency_code>
+        <account_name>SAMPLE CUSTOMER ACCOUNT</account_name>
+        <personal_account_type>ATSAV</personal_account_type>
+        <opened>2020-01-01T00:00:00</opened>
+      </from_account>
+      <from_country>PK</from_country>
+    </t_from_my_client>
+    <t_to>
+      <to_funds_code>FTCAS</to_funds_code>
+      <to_person>
+        <first_name>Ali</first_name>
+        <last_name>Khan</last_name>
+        <nationality1>PK</nationality1>
+      </to_person>
+      <to_country>PK</to_country>
+    </t_to>
+  </transaction>
+</report>

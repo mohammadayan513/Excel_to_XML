@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b28">
+  <meta name="description" content="Private, browser-based FMU goAML STR-F Excel to XML converter.">
+  <title>STR-F Studio | Excel to XML</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#converter" aria-label="STR-F Studio home"><span class="brand-mark">S</span><span><b>STR-F Studio</b><small>FMU · goAML · REPORTING</small></span></a><div class="top-status"><span class="status-dot"></span> Browser-based · Private</div></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">FMU / GOAML / STR-F</p><h1>Excel to XML <span>Converter</span></h1><p class="hero-copy">Prepare your STR-F workbook, validate the data, and generate an XML report ready for your goAML workflow.</p></div><div class="privacy-card"><span class="privacy-icon">⌁</span><span><b>Your data stays here</b><small>Workbook processing happens locally in this browser. No data is uploaded to a server.</small></span></div></section>
+  <nav class="tabs" aria-label="Main sections" role="tablist"><button class="tab active" role="tab" aria-selected="true" aria-controls="converter-panel" data-tab="converter"> <span>⇄</span> Converter</button><button class="tab" role="tab" aria-selected="false" aria-controls="resources-panel" data-tab="resources"><span>↓</span> Download files</button><button class="tab" role="tab" aria-selected="false" aria-controls="faq-panel" data-tab="faq"><span>?</span> FAQs</button></nav>
+  <section id="converter-panel" class="tab-panel active" role="tabpanel"><div class="panel panel-main"><div class="section-head"><div><p class="kicker">WORKSPACE</p><h2>Generate your STR-F XML</h2><p>Upload a completed Excel workbook to begin validation.</p></div><span class="step-pill">01 / UPLOAD</span></div>
+    <div class="scope-note"><b>Supported scope</b><span>Intra-bank account-to-account transactions. Each transaction requires one FROM and one TO My Client account. Business accounts also require entity and related-person details.</span></div>
+    <label id="drop" class="drop-zone"><span class="upload-icon">↑</span><strong>Drop your completed workbook here</strong><span>or browse files · .xlsx format</span><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><small class="file-hint">Maximum supported format: Excel Workbook (.xlsx)</small></label>
+    <p id="name" class="file-name" aria-live="polite">No file selected.</p>
+    <details class="advanced-schema"><summary><span>Advanced schema settings</span><em>Optional</em></summary><label class="schema-label">Use a newer XSD supplied by FMU<input id="xsd" type="file" accept=".xsd,.xml"></label><p>Leave empty to use the bundled FMU goAML Schema 5.0.2. Only select a newer schema supplied by FMU or your goAML portal.</p></details>
+    <button id="go" class="generate-button" disabled><span>Validate Excel &amp; Generate STR-F XML</span><b>→</b></button><p class="button-caption">XML generation is enabled after a valid workbook is selected.</p><section id="out" class="results" aria-live="polite" aria-label="Validation results"></section>
+  </div></section>
+  <section id="resources-panel" class="tab-panel" role="tabpanel" hidden><div class="panel"><div class="section-head"><div><p class="kicker">RESOURCES</p><h2>Download files</h2><p>Templates for employees and technical reference files.</p></div><span class="step-pill">04 FILES</span></div><div class="resource-list">
+    <a class="resource-link primary-resource" download href="resources/STRF_Blank_Template.xlsx"><span class="resource-number">01</span><span class="resource-copy"><strong>Blank Excel Workbook</strong><small>Start a new STR-F report using the preformatted workbook. Field statuses are marked.</small></span><span class="download-mark">↓</span></a>
+    <a class="resource-link" download href="resources/STRF_Sample_Template.xlsx"><span class="resource-number">02</span><span class="resource-copy"><strong>Sample Excel Workbook</strong><small>Fictional sample records to help employees understand how to complete the template.</small></span><span class="download-mark">↓</span></a>
+    <a class="resource-link" download href="resources/FMU_goAML_Schema_5.0.2.xml"><span class="resource-number">03</span><span class="resource-copy"><strong>FMU goAML XML Schema (XSD)</strong><small>The original schema supplied for this project, version 5.0.2.</small></span><span class="download-mark">↓</span></a>
+    <a class="resource-link" download href="resources/STRF_XML_Format.xml"><span class="resource-number">04</span><span class="resource-copy"><strong>STR-F Sample XML Reference</strong><small>The supplied sample XML for reference. This is not the XSD.</small></span><span class="download-mark">↓</span></a>
+  </div><aside class="info-callout"><b>Which files should employees use?</b><p>Download file 01 to start with a blank workbook. If guidance is needed, download file 02 and follow its fictional sample records. Files 03 and 04 are technical references. The generated XML is created from the uploaded workbook; the sample XML is not copied as output.</p></aside></div></section>
+  <section id="faq-panel" class="tab-panel" role="tabpanel" hidden><div class="panel"><div class="section-head"><div><p class="kicker">HELP CENTRE</p><h2>Frequently asked questions</h2><p>Quick answers about templates, validation, privacy and XML output.</p></div><span class="step-pill">SUPPORT</span></div><div class="faq-list">
+    <details class="faq-item" open><summary>Which workbook should employees download first?</summary><p>Use the Blank Excel Workbook to create a new report. The Sample Excel Workbook contains fictional example records and can be used as a guide.</p></details>
+    <details class="faq-item"><summary>Are all Excel sheets mandatory?</summary><p>No. Some sheets are required, some are conditional depending on the report data, and others are optional or reference-only. Follow the status labels in the workbook.</p></details>
+    <details class="faq-item"><summary>What happens when optional fields are left blank?</summary><p>Blank optional fields are intended to be omitted from the generated XML. A populated field must still contain a valid value.</p></details>
+    <details class="faq-item"><summary>Is my Excel workbook uploaded to a server?</summary><p>No. Workbook processing is performed locally in your browser. The workbook is not sent to an application server.</p></details>
+    <details class="faq-item"><summary>Which XSD does the converter use?</summary><p>The converter uses only the supplied FMU goAML Schema 5.0.2 for XML structure and validation. It does not apply separate guideline code lists or external validation rules.</p></details>
+    <details class="faq-item"><summary>Does the converter copy the sample XML?</summary><p>No. The sample XML is a technical reference only. The output XML is generated from the records in the uploaded Excel workbook.</p></details>
+    <details class="faq-item"><summary>Where do I upload the generated XML?</summary><p>The Excel workbook is an internal data-entry template. Upload the generated XML through the goAML Transactions workflow.</p></details>
+    <details class="faq-item"><summary>Does successful XSD validation guarantee FMU portal acceptance?</summary><p>No. Passing the checks performed by this application does not guarantee acceptance by the live FMU portal. Always follow the current instructions and validation requirements of your goAML portal.</p></details>
+  </div></div></section>
+</main>
+<!-- Behind the Code — Developer Signature -->
+<button id="ayan-signature-trigger" type="button" aria-controls="ayan-signature-panel" aria-expanded="false">✦ Behind the Code</button>
+<aside id="ayan-signature-panel" aria-label="Developer signature" aria-hidden="true" inert>
+  <button id="ayan-signature-close" type="button" aria-label="Close signature">×</button>
+  <p id="ayan-signature-label"></p>
+  <h2 id="ayan-signature-name"></h2>
+  <svg class="signature-line" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 7 Q55 -4 118 5" fill="none" stroke="#A48A60" stroke-width="1.2" stroke-linecap="round"/></svg>
+  <p id="ayan-signature-tagline"></p>
+  <a id="ayan-signature-email" href="mailto:m.ayanshahzad2010@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>m.ayanshahzad2010@gmail.com</a>
+</aside>
+
+<footer class="footer"><div class="footer-inner"><span class="footer-brand">STR-F <i>STUDIO</i></span><span>Browser-based processing · Your workbook stays on your device</span><span>Excel is an internal data-entry template. Upload generated XML through goAML Transactions.</span></div></footer>
+<script src="lib/xlsx.full.min.js"></script><script type="module" src="js/app.js"></script><script src="js/signature.js" defer></script>
+</body></html>
